@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(135deg, #8fd3f4, #84fab0);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .welcome-box {
+            background: #55d7f4;
+            padding: 50px 70px;
+            border-radius: 14px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            min-width: 360px;
+        }
+
+        .welcome-box h1 {
+            margin-bottom: 25px;
+            font-size: 28px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .welcome-box span {
+            color: #007bff;
+            font-weight: 700;
+        }
+
+        /* .welcome-box button {
+            padding: 10px 30px;
+            font-size: 15px;
+            border: none;
+            border-radius: 6px;
+            background-color: #dc3545;
+            color: white;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        } */
+
+       
+        .logo{
+            background-color: #b52a37;
+            color: aliceblue; 
+            padding: 12px 24px;  
+            font-size: 16px;
+            border: #84fab0;
+            border-radius: 6px;
+            cursor: pointer;
+            transition:scale(1.05s);
+            transition: transform 0.3s ease, background-color 0.3s ease;
+         }
+         .logo:hover{
+            background-color: #250306;
+            transform: translateY(3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+         }
+    </style>
+</head>
+
+<body>
+
+    <!-- ONLY THIS DIV IS STYLED -->
+    <div class="welcome-box">
+        <h1>Welcome, <span id="name"></span> 🎉</h1>
+        <button  class="logo"  onclick="logout()">Logout</button>
+    </div>
+
+    <script>
+        const name = localStorage.getItem("name");
+        if (name){
+            document.getElementById("name").innerText = name;
+
+        }
+        else{
+            window.location.href="index.html";
+        }
+        function logout() {
+            window.location.href = "index.html";
+        }
+    </script>
+
+</body>
+</html>
